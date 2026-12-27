@@ -1,0 +1,117 @@
+:root {
+  --bg-radial: radial-gradient(circle at 30% 30%, #ff9f43, #1f1b24 72%);
+  --accent: #ff9f43;
+  --card-tint: rgba(255, 159, 67, 0.14);
+  --surface: rgba(16, 18, 26, 0.78);
+  --text: #f4f6fb;
+  --muted: #b7c0d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg-radial);
+  transition: background 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: grid;
+  gap: 20px;
+}
+
+#era-nav,
+#species-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#era-nav button,
+#species-list button {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+#era-nav button:hover,
+#species-list button:hover {
+  transform: translateY(-2px);
+}
+
+#era-nav button.is-active,
+#species-list button.is-active {
+  background: var(--accent);
+  color: #0e1117;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+#stage {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+}
+
+.dino-card {
+  width: min(100%, 640px);
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--card-tint), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: radialReveal 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dino-card img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.dino-card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--accent);
+}
+
+.power-bar {
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.power-bar > i {
+  display: block;
+  height: 100%;
+  width: var(--power, 0%);
+  background: var(--accent);
+  transition: width 500ms ease;
+}
+
+@keyframes radialReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
